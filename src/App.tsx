@@ -72,6 +72,49 @@ export default function App() {
     "Dictando sentencia absoluta del rey..."
   ];
 
+  // Load Adsterra native banner invoke script on mount
+  React.useEffect(() => {
+    const handleError = (e: ErrorEvent) => {
+      if (
+        e.message === 'Script error.' ||
+        e.message === 'Uncaught Script error.' ||
+        (e.filename && (e.filename.includes('effectivecpmnetwork') || e.filename.includes('pl302206')))
+      ) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    };
+    window.addEventListener('error', handleError, true);
+
+    let script: HTMLScriptElement | null = null;
+    try {
+      script = document.createElement("script");
+      script.src = "https://pl30220611.effectivecpmnetwork.com/b8725749cfb152e284a94e04783cd738/invoke.js";
+      script.async = true;
+      script.setAttribute("data-cfasync", "false");
+      script.onerror = (err) => {
+        // Suppress warning if ad script loading is blocked by browser or extensions
+        if (typeof err === "object" && err.preventDefault) {
+          err.preventDefault();
+        }
+      };
+      document.body.appendChild(script);
+    } catch (e) {
+      // Graceful fallback if DOM execution fails
+    }
+
+    return () => {
+      window.removeEventListener('error', handleError, true);
+      if (script) {
+        try {
+          document.body.removeChild(script);
+        } catch (e) {
+          // Safe check
+        }
+      }
+    };
+  }, []);
+
   // Run player evaluation using server API
   const handleEvaluate = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -1070,6 +1113,116 @@ export default function App() {
             ))}
           </div>
 
+        </div>
+      </section>
+
+      {/* SPONSOR & RECOMMENDED PORTAL */}
+      <section className="py-16 px-4 bg-[#0a0a0a] border-t border-white/5 relative overflow-hidden">
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-orange-500/5 rounded-full blur-3xl pointer-events-none" />
+        <div className="max-w-5xl mx-auto text-center space-y-8 relative z-10">
+          <div className="space-y-2">
+            <span className="font-mono text-xs text-[#FF4D00] tracking-widest font-bold bg-orange-500/10 border border-[#FF4D00]/20 px-3 py-1 rounded-full uppercase">
+              CONTENIDO EXTRA Y ENLACES DE INTERÉS
+            </span>
+            <h2 className="font-imperial text-2xl md:text-4xl font-extrabold tracking-wide uppercase">
+              PORTAL RECOMENDADO PARA LECTORES
+            </h2>
+            <p className="text-zinc-400 text-xs md:text-sm max-w-xl mx-auto font-light leading-relaxed">
+              Apoya nuestro proyecto independiente explorando el contenido y ofertas de nuestros patrocinadores y aliados autorizados por el Emperador.
+            </p>
+          </div>
+
+          {/* Grid with Hyperlink Cards and Native Banner */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+            
+            {/* Standard HTML Hyperlinks Cards */}
+            <div className="p-6 rounded-2xl bg-[#050505] border border-white/5 flex flex-col justify-between text-left space-y-6">
+              <div className="space-y-2">
+                <h3 className="font-display text-lg font-bold text-zinc-100 flex items-center gap-2">
+                  <Sparkles className="w-4 h-4 text-[#FF4D00]" />
+                  Recompensas y Regalos del Proyecto
+                </h3>
+                <p className="text-zinc-400 text-xs leading-relaxed font-light">
+                  Haz clic en los enlaces patrocinados autorizados a continuación para reclamar wallpapers HD de Loky, obsequios temáticos del manga o para amplificar tu aura de jugador de manera gratuita.
+                </p>
+              </div>
+
+              <div className="flex flex-col gap-3">
+                {/* Hyperlink 1 */}
+                <a
+                  href="https://www.effectivecpmnetwork.com/try4ynth?key=fc3f01d1c3df2c2d5b07c7c4c057e013"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full flex items-center justify-between p-3.5 rounded-xl bg-orange-500/5 border border-[#FF4D00]/20 hover:bg-[#FF4D00] hover:text-white text-zinc-100 font-bold text-xs tracking-wider uppercase transition-all duration-200"
+                >
+                  <span className="flex items-center gap-2">
+                    <Flame className="w-4 h-4 shrink-0" />
+                    🔥 Reclamar Wallpapers de Loky HD
+                  </span>
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+
+                {/* Hyperlink 2 */}
+                <a
+                  href="https://www.effectivecpmnetwork.com/try4ynth?key=fc3f01d1c3df2c2d5b07c7c4c057e013"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full flex items-center justify-between p-3.5 rounded-xl bg-[#0a0a0a] border border-white/10 hover:border-[#FF4D00] hover:text-[#FF4D00] text-zinc-300 font-semibold text-xs tracking-wider uppercase transition-all duration-200"
+                >
+                  <span className="flex items-center gap-2">
+                    <Check className="w-4 h-4 shrink-0" />
+                    🎁 Obtener Bonus de Comunidad
+                  </span>
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+
+                {/* Hyperlink 3 */}
+                <a
+                  href="https://www.effectivecpmnetwork.com/try4ynth?key=fc3f01d1c3df2c2d5b07c7c4c057e013"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full flex items-center justify-between p-3.5 rounded-xl bg-[#0a0a0a] border border-white/10 hover:border-[#FF4D00] hover:text-[#FF4D00] text-zinc-300 font-semibold text-xs tracking-wider uppercase transition-all duration-200"
+                >
+                  <span className="flex items-center gap-2">
+                    <Zap className="w-4 h-4 shrink-0 animate-pulse" />
+                    ⚡ Desatar Máximo Nivel de Aura AI
+                  </span>
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+              </div>
+
+              <div className="text-[10px] text-zinc-500 font-mono text-center">
+                *Los enlaces anteriores redirigen a nuestros servidores de patrocinio autorizados.
+              </div>
+            </div>
+
+            {/* Native Ad Banner Container Card */}
+            <div className="p-6 rounded-2xl bg-[#050505] border border-white/5 flex flex-col justify-between text-left space-y-6">
+              <div className="space-y-2">
+                <h3 className="font-display text-lg font-bold text-zinc-100 flex items-center gap-2">
+                  <TrendingUp className="w-4 h-4 text-[#FF4D00]" />
+                  Contenido Patrocinado del Mes
+                </h3>
+                <p className="text-zinc-400 text-xs leading-relaxed font-light">
+                  A continuación se muestra el panel interactivo de publicidad. Visita los enlaces para obtener ofertas premium exclusivas seleccionadas por nuestro partner de anuncios.
+                </p>
+              </div>
+
+              {/* Native Ad Element injected here */}
+              <div className="bg-[#0a0a0a] border border-white/5 rounded-xl p-4 min-h-[160px] flex items-center justify-center relative overflow-hidden">
+                <div id="container-b8725749cfb152e284a94e04783cd738" className="w-full h-full flex justify-center items-center">
+                  <div className="text-center text-zinc-600 text-xs font-mono animate-pulse">
+                    Cargando recomendación patrocinada...
+                  </div>
+                </div>
+              </div>
+
+              <div className="text-[10px] text-zinc-500 font-mono text-center">
+                Socio Publicitario Oficial • Adsterra Network Partner
+              </div>
+            </div>
+
+          </div>
         </div>
       </section>
 

@@ -4,10 +4,38 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>My Google AI Studio App</title>
+    <script>
+      // Prevent cross-origin or third-party ad network errors from propagating to the main window
+      window.addEventListener('error', function(e) {
+        if (
+          e.message === 'Script error.' ||
+          e.message === 'Uncaught Script error.' ||
+          (e.filename && (e.filename.includes('effectivecpmnetwork') || e.filename.includes('pl302206')))
+        ) {
+          e.stopImmediatePropagation();
+          e.preventDefault();
+          return true;
+        }
+      }, true);
+
+      window.addEventListener('unhandledrejection', function(e) {
+        if (
+          e.reason &&
+          (e.reason.message === 'Script error.' ||
+           String(e.reason).includes('effectivecpmnetwork') ||
+           String(e.reason).includes('pl302206'))
+        ) {
+          e.stopImmediatePropagation();
+          e.preventDefault();
+        }
+      }, true);
+    </script>
+    <script src="https://pl30220610.effectivecpmnetwork.com/83/d4/1d/83d41d6fddd23b499cf0f2dcacbfc9bb.js"></script>
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script src="https://pl30220612.effectivecpmnetwork.com/ba/20/85/ba208558fa8f3497cf9bd93ddca67f64.js"></script>
   </body>
 </html>
 
